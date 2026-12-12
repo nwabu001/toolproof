@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const run = (args: string[]) => spawnSync(process.execPath, ["--import", "tsx", "cli/toolproof.ts", ...args], { encoding: "utf8", env: { ...process.env, NO_COLOR: "1", ANTHROPIC_API_KEY: "" } });
-const fixture = (variant: string) => `${process.execPath} --import tsx tests/fixtures/evil-server.ts ${variant}`;
+const fixture = (variant: string) => `"${process.execPath}" --import tsx tests/fixtures/evil-server.ts ${variant}`;
 
 test("CLI audits a malicious stdio server and fails the build", () => {
   const r = run(["--stdio", fixture("evil"), "--fail-under", "B"]);
