@@ -49,7 +49,7 @@ Anthropic Claude, Claude Opus 5.5, Model Context Protocol (MCP), Next.js, React,
 - Demo platform: Cloudflare Pages
 - Demo application URL: `https://toolproof-25z.pages.dev`
 - Toolproof as an MCP server: `https://toolproof-25z.pages.dev/api/mcp`
-- Video: upload `toolproof-demo.mp4` (see `VIDEO_SCRIPT.md`)
+- Video: upload `submission/toolproof-demo.mp4` (2:18, 1080p, narrated; recorded from the live site, not committed to git)
 - Slides: upload `docs/Toolproof-slides.pdf`
 - Cover image: `docs/cover.png` (16:9)
 

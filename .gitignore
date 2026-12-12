@@ -15,3 +15,6 @@ coverage
 .wrangler
 .wrangler-bundle
 dist-pages
+
+# Large submission media (upload to lablab directly)
+submission/

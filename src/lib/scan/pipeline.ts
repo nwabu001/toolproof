@@ -21,7 +21,7 @@ function fallbackSummary(snapshot: ServerSnapshot, findings: Finding[], grade: S
   const name = snapshot.serverInfo.name;
   if (!findings.length) return `${name} passed every check. Its ${snapshot.tools.length} tools are clearly described and nothing in them tries to steer the model.`;
   const worst = [...findings].sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity))[0];
-  return `${serious ? `${serious} serious issue${serious === 1 ? "" : "s"} found across ${name}. The most important is "${worst.title}" on ${worst.target.kind} ${worst.target.name}.` : `No serious issues in ${name}, but ${findings.length} item${findings.length === 1 ? "" : "s"} deserve a look.`}`;
+  return `${serious ? `${serious} serious issue${serious === 1 ? "" : "s"} found across ${name}. The most important is "${worst.title}" on ${worst.target.kind} ${worst.target.name}.` : `No serious issues in ${name}, but ${findings.length === 1 ? "1 item deserves" : `${findings.length} items deserve`} a look.`}`;
 }
 
 export async function runScan(snapshot: ServerSnapshot, opts: PipelineOptions): Promise<ScanReport> {
