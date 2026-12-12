@@ -59,3 +59,8 @@ Anthropic Claude, Claude Opus 5.5, Model Context Protocol (MCP), Next.js, React,
 Toolproof is a security scanner for MCP servers: it tells you, before your agent
 connects, whether a server's tools are trying to manipulate the model, and
 hands you the policy to stop them.
+
+## Submitted
+
+Submitted on 2026-12-13 as team `nsol`, track Tools & Toolkits for AI Agents:
+https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon/nsol/toolproof-trust-layer-for-ai-agent-tools
