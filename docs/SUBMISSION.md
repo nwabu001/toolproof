@@ -45,7 +45,8 @@ Anthropic Claude, Claude Opus 5.5, Model Context Protocol (MCP), Next.js, React,
 
 ## Links
 
-- Public code repository (Codeberg): `https://codeberg.org/nwabu001/toolproof`
+- Public GitHub repository (mirror): `https://github.com/solking-crpto02/toolproof`
+- Main code repository (Codeberg): `https://codeberg.org/nwabu001/toolproof`
 - Demo platform: Cloudflare Pages
 - Demo application URL: `https://toolproof-25z.pages.dev`
 - Toolproof as an MCP server: `https://toolproof-25z.pages.dev/api/mcp`
