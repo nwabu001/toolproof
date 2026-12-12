@@ -60,11 +60,11 @@ export default function Docs() {
 
         <Section id="mcp" title="Toolproof as an MCP server">
           <p>The deployment exposes a stateless Streamable HTTP MCP endpoint at <code className="font-mono text-sm">/api/mcp</code>. Add it to Claude Code:</p>
-          <pre className="code">{`claude mcp add --transport http toolproof https://<your-deployment>/api/mcp`}</pre>
+          <pre className="code">{`claude mcp add --transport http toolproof https://toolproof-25z.pages.dev/api/mcp`}</pre>
           <p>Or to any client that reads an <code className="font-mono text-sm">mcpServers</code> config:</p>
           <pre className="code">{`{
   "mcpServers": {
-    "toolproof": { "type": "http", "url": "https://<your-deployment>/api/mcp" }
+    "toolproof": { "type": "http", "url": "https://toolproof-25z.pages.dev/api/mcp" }
   }
 }`}</pre>
           <ul className="list-disc space-y-1 pl-5">
@@ -77,7 +77,7 @@ export default function Docs() {
 
         <Section id="api" title="HTTP API">
           <p><code className="font-mono text-sm">POST /api/scan</code> streams newline-delimited JSON events and ends with a <code className="font-mono text-sm">report</code> event.</p>
-          <pre className="code">{`curl -N -X POST https://<your-deployment>/api/scan \\
+          <pre className="code">{`curl -N -X POST https://toolproof-25z.pages.dev/api/scan \\
   -H 'content-type: application/json' \\
   -d '{"mode":"url","url":"https://example.com/mcp","deepReview":true}'
 

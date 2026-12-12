@@ -174,7 +174,7 @@ export default function Home() {
   "mcpServers": {
     "toolproof": {
       "type": "http",
-      "url": "https://<your-deployment>/api/mcp"
+      "url": "https://toolproof-25z.pages.dev/api/mcp"
     }
   }
 }`}</pre>

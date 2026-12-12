@@ -9,7 +9,7 @@ import { parseArgs } from "node:util";
 import { readFileSync, writeFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { CLIENT_INFO, readInventory, snapshotFromManifest, snapshotRemoteServer } from "../src/lib/mcp/connect";
+import { CLIENT_INFO, CLIENT_OPTIONS, readInventory, snapshotFromManifest, snapshotRemoteServer } from "../src/lib/mcp/connect";
 import { runScan } from "../src/lib/scan/pipeline";
 import { sampleSnapshot } from "../src/lib/samples";
 import { markdownReport } from "../src/lib/exports";
@@ -62,7 +62,7 @@ async function stdioSnapshot(command: string): Promise<ServerSnapshot> {
   const [cmd, ...args] = splitCommand(command);
   if (!cmd) throw new Error("--stdio needs a command.");
   const transport = new StdioClientTransport({ command: cmd, args, stderr: "ignore" });
-  const client = new Client(CLIENT_INFO, { capabilities: {} });
+  const client = new Client(CLIENT_INFO, CLIENT_OPTIONS);
   try {
     await client.connect(transport);
     return await readInventory(client, { type: "stdio", target: command });

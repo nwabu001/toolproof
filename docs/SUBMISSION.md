@@ -40,14 +40,15 @@ Track 1: Specialized AI Agents (also fits Track 2: Tools & Toolkits for AI Agent
 ## Technologies and tags
 
 ```
-Anthropic Claude, Claude Opus 5.5, Model Context Protocol (MCP), Next.js, React, TypeScript, Tailwind CSS, Vercel, Node.js, AI Security, AI Agents
+Anthropic Claude, Claude Opus 5.5, Model Context Protocol (MCP), Next.js, React, TypeScript, Tailwind CSS, Cloudflare Pages, Node.js, AI Security, AI Agents
 ```
 
 ## Links
 
-- Public GitHub repository: `https://github.com/<your-account>/toolproof`
-- Demo platform: Vercel
-- Demo application URL: `https://<your-project>.vercel.app`
+- Public code repository (Codeberg): `https://codeberg.org/nwabu001/toolproof`
+- Demo platform: Cloudflare Pages
+- Demo application URL: `https://toolproof-25z.pages.dev`
+- Toolproof as an MCP server: `https://toolproof-25z.pages.dev/api/mcp`
 - Video: upload `toolproof-demo.mp4` (see `VIDEO_SCRIPT.md`)
 - Slides: upload `docs/Toolproof-slides.pdf`
 - Cover image: `docs/cover.png` (16:9)

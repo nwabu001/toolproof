@@ -9,3 +9,9 @@ next-env.d.ts
 .vercel
 .DS_Store
 coverage
+
+# Cloudflare build output
+.open-next
+.wrangler
+.wrangler-bundle
+dist-pages

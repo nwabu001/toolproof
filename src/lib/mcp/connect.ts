@@ -6,10 +6,22 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
+import type { JsonSchemaValidatorResult, jsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/types.js";
 import type { PromptDef, ResourceDef, ServerSnapshot, ToolDef } from "../types";
 import { assertPublicUrl, BlockedAddressError, guardedFetch } from "./guard";
 
 export const CLIENT_INFO = { name: "toolproof-scanner", version: "1.0.0" };
+
+/**
+ * Toolproof never calls the audited tools, so it never needs to validate their
+ * output. The SDK default (Ajv) compiles every tool output schema with
+ * new Function(), which Cloudflare Workers forbid, and compiling untrusted
+ * schemas is needless attack surface anyway.
+ */
+const skipOutputValidation: jsonSchemaValidator = {
+  getValidator: () => (input: unknown) => ({ valid: true, data: input, errorMessage: undefined }) as JsonSchemaValidatorResult<never>,
+};
+export const CLIENT_OPTIONS = { capabilities: {}, jsonSchemaValidator: skipOutputValidation };
 const MAX_PAGES = 10;
 const MAX_ITEMS = 500;
 
@@ -87,7 +99,7 @@ export async function readInventory(client: Client, source: ServerSnapshot["sour
 }
 
 async function tryTransport(make: () => Transport, timeoutMs: number, url: string): Promise<ServerSnapshot> {
-  const client = new Client(CLIENT_INFO, { capabilities: {} });
+  const client = new Client(CLIENT_INFO, CLIENT_OPTIONS);
   const transport = make();
   try {
     await withTimeout(client.connect(transport), timeoutMs, "Connecting to the server");

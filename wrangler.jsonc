@@ -1,0 +1,8 @@
+{
+  // Built by `npm run cf:build` (OpenNext), deployed to Cloudflare Pages by `npm run cf:deploy`.
+  "name": "toolproof",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
+}

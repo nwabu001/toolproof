@@ -6,6 +6,7 @@
 Audit any MCP server before your agent connects to it.</p>
 
 <p align="center">
+  <a href="https://toolproof-25z.pages.dev"><strong>Live demo</strong></a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#use-it-as-an-mcp-server">MCP server</a> ·
@@ -175,7 +176,7 @@ Toolproof is itself an MCP server, so an agent can vet a server before it adds
 one. Tools: `scan_mcp_server`, `scan_tool_manifest`, `list_checks`.
 
 ```bash
-claude mcp add --transport http toolproof https://<your-deployment>/api/mcp
+claude mcp add --transport http toolproof https://toolproof-25z.pages.dev/api/mcp
 ```
 
 Then ask: *"Before we add that MCP server, scan it with Toolproof."*
@@ -184,12 +185,12 @@ Then ask: *"Before we add that MCP server, scan it with Toolproof."*
 
 ```bash
 # Streamed NDJSON events (status, inventory, rules, agent, report)
-curl -N -X POST https://<your-deployment>/api/scan \
+curl -N -X POST https://toolproof-25z.pages.dev/api/scan \
   -H 'content-type: application/json' \
   -d '{"mode":"url","url":"https://example.com/mcp","deepReview":true}'
 
-curl https://<your-deployment>/api/health
-curl "https://<your-deployment>/api/badge?grade=A&score=97"   # SVG badge
+curl https://toolproof-25z.pages.dev/api/health
+curl "https://toolproof-25z.pages.dev/api/badge?grade=A&score=97"   # SVG badge
 ```
 
 `mode` can be `url` (with optional `authorization`), `manifest` (a
@@ -211,7 +212,7 @@ npm run scan -- --url https://example.com/mcp --header "Authorization: Bearer $T
 
 Exit codes: `0` pass, `1` below `--fail-under` or drift found, `2` error.
 
-A GitHub Actions step:
+A CI step (Forgejo/Codeberg Actions, GitHub Actions and similar):
 
 ```yaml
 - run: npx tsx cli/toolproof.ts --url ${{ vars.MCP_URL }} --lock toolproof.lock.json --fail-under B
@@ -219,19 +220,31 @@ A GitHub Actions step:
 
 ## Deploy
 
-### Vercel
+### Cloudflare Pages (live demo)
 
-1. Push this repository to GitHub.
-2. In Vercel, **Add New → Project**, import the repository. The framework is
-   detected as Next.js; no build settings need changing.
-3. Under **Environment Variables**, add `ANTHROPIC_API_KEY` (and optionally
-   `ANTHROPIC_MODEL`, `TOOLPROOF_EFFORT`). Leave
-   `TOOLPROOF_ALLOW_PRIVATE_NETWORKS` unset in production.
-4. Deploy. Check `https://<your-deployment>/api/health`; `aiReview` should be
-   `true`.
+The live demo runs at **https://toolproof-25z.pages.dev**. Source:
+**https://codeberg.org/nwabu001/toolproof**.
 
-The scan route streams for up to 300 seconds (`maxDuration`), which fits a
-Claude review. On a plan with a shorter function limit, use `TOOLPROOF_EFFORT=low`.
+The Next.js app is built with [OpenNext for Cloudflare](https://opennext.js.org/cloudflare)
+and deployed to Cloudflare Pages as an advanced-mode `_worker.js`, with
+`nodejs_compat` so the Node.js API routes (`/api/scan`, `/api/mcp`) run there.
+
+```bash
+npm run cf:build     # opennextjs-cloudflare build → bundle → dist-pages/
+npm run cf:preview   # optional: wrangler pages dev on http://127.0.0.1:8788
+npm run cf:deploy    # wrangler pages deploy to the "toolproof" Pages project
+```
+
+The Claude review is optional. To turn it on, store the key as an encrypted
+Pages secret (never commit it), then redeploy:
+
+```bash
+npx wrangler pages secret put ANTHROPIC_API_KEY --project-name toolproof
+```
+
+Without the key every deterministic check still runs and `/api/health`
+reports `"aiReview": false`. Leave `TOOLPROOF_ALLOW_PRIVATE_NETWORKS` unset
+in production.
 
 ### Any Node host
 
@@ -259,6 +272,7 @@ src/
     exports.ts         Claude Code, gateway, Markdown and badge exports
     samples.ts         demo servers (clean, risky, poisoned)
 cli/toolproof.ts       command-line scanner
+scripts/build-pages.mjs packages the OpenNext build for Cloudflare Pages
 tests/                 node:test suites and a stdio fixture server
 docs/                  submission text, video script, slide outline, screenshots
 ```
