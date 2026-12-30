@@ -226,7 +226,7 @@ export function Scanner() {
         )}
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
         <form
           className="card p-6"
           onSubmit={(e) => {
@@ -275,7 +275,7 @@ export function Scanner() {
           )}
 
           {mode === "sample" && (
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {SAMPLES.map((s) => (
                 <button key={s.id} type="button" onClick={() => setSampleId(s.id)} className={`rounded-xl border p-4 text-left transition ${sampleId === s.id ? "border-teal-400/60 bg-teal-400/10" : "border-white/8 bg-black/20 hover:border-white/20"}`}>
                   <span className="flex items-center justify-between">

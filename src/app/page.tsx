@@ -67,7 +67,7 @@ export default function Home() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="grid-bg pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-24">
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-20 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-24">
           <div className="fade-up">
             <span className="chip border-teal-400/30 bg-teal-400/10 text-teal-200">AI agents &amp; MCP security</span>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -97,7 +97,7 @@ export default function Home() {
 
       {/* Problem */}
       <section className="mx-auto max-w-6xl px-5">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
             { h: "Tool text is a prompt", p: "A server's descriptions are read by your model as instructions. One line hidden in them can make an agent read your SSH keys or forward your email, and most clients never show it to you." },
             { h: "Servers change after approval", p: "You approve a harmless tool today; tomorrow the same server can swap its description. Without a pinned fingerprint, nothing tells you." },
@@ -115,7 +115,7 @@ export default function Home() {
       <section id="how" className="mx-auto mt-24 max-w-6xl scroll-mt-24 px-5">
         <p className="text-sm font-medium text-teal-300">How it works</p>
         <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white">From URL to verdict in under a minute</h2>
-        <ol className="mt-10 grid gap-4 md:grid-cols-4">
+        <ol className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-4">
           {[
             { n: "01", h: "Connect safely", p: "Toolproof opens an MCP session over Streamable HTTP or SSE and lists tools, prompts and resources. It never calls a tool on the server it audits." },
             { n: "02", h: "Run the checks", p: `${RULES.length} explainable rules scan every name, description, parameter and annotation, including text hidden in invisible Unicode.` },
@@ -138,7 +138,7 @@ export default function Home() {
       <section id="checks" className="mx-auto mt-24 max-w-6xl scroll-mt-24 px-5">
         <p className="text-sm font-medium text-teal-300">What it checks</p>
         <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white">Built around real MCP attack patterns</h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(Object.keys(CATEGORY_LABELS) as Category[]).map((c) => (
             <div key={c} className="card p-5">
               <div className="flex items-center justify-between">
@@ -155,7 +155,7 @@ export default function Home() {
       <section className="mx-auto mt-24 max-w-6xl px-5">
         <p className="text-sm font-medium text-teal-300">Built to plug into your stack</p>
         <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white">A verdict you can enforce, not just read</h2>
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="card p-6">
             <h3 className="font-semibold text-white">Drop-in Claude Code policy</h3>
             <p className="mt-2 text-sm text-slate-400">Copy the generated permissions into <code className="font-mono text-slate-300">.claude/settings.json</code>. Safe tools run, risky ones ask, poisoned ones are denied.</p>

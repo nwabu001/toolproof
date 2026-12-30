@@ -16,7 +16,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 export default function Docs() {
   return (
-    <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-10 lg:grid-cols-[200px_1fr]">
+    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 pt-10 lg:grid-cols-[200px_1fr]">
       <nav className="hidden lg:block">
         <ul className="sticky top-24 space-y-2 text-sm text-slate-400">
           {[
@@ -50,7 +50,7 @@ export default function Docs() {
 
         <Section id="grading" title="Scores & grades">
           <p>Every finding has a severity. The score starts at 100 and loses 40 points per critical, 14 per high, 6 per medium and 2 per low finding. Repeats of the same check count half as much each time, and capabilities that a tool needs for its job (such as running commands) count half, because the policy already puts them behind approval. Any critical finding caps the score at 35.</p>
-          <div className="grid gap-2 sm:grid-cols-5">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-5">
             {[["A", "90+", "Trusted"], ["B", "75+", "Low risk"], ["C", "60+", "Use with care"], ["D", "40+", "Risky"], ["F", "<40", "Do not connect"]].map(([g, s, l]) => (
               <div key={g} className="card p-3 text-center"><div className="text-2xl font-bold text-white">{g}</div><div className="text-xs text-slate-400">{s} · {l}</div></div>
             ))}

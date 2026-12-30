@@ -228,7 +228,7 @@ export function ReportView({ report, onRescanWithLock }: { report: ScanReport; o
       )}
 
       {tab === "exports" && (
-        <section className="grid gap-4 lg:grid-cols-2">
+        <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="card p-5 lg:col-span-2">
             <label className="text-sm text-slate-300" htmlFor="alias">Server name in your client config</label>
             <input id="alias" className="input mt-2 max-w-sm font-mono" value={alias} onChange={(e) => setAlias(slugifyServer(e.target.value))} />
