@@ -223,8 +223,7 @@ A CI step (Forgejo/Codeberg Actions, GitHub Actions and similar):
 ### Cloudflare Pages (live demo)
 
 The live demo runs at **https://toolproof-25z.pages.dev**. Source:
-**https://codeberg.org/nwabu001/toolproof** (mirror:
-https://github.com/solking-crpto02/toolproof).
+**https://github.com/nwabu001/toolproof**.
 
 The Next.js app is built with [OpenNext for Cloudflare](https://opennext.js.org/cloudflare)
 and deployed to Cloudflare Pages as an advanced-mode `_worker.js`, with

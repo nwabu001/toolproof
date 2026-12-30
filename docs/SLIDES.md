@@ -41,4 +41,4 @@ Logos are in `public/logo.svg` and `public/logo-mark.svg`; screenshots are in
 
 8. **What's next**
    Registry-wide scanning, signed lockfiles, gateway plug-ins, team
-   dashboards. Links: codeberg.org/nwabu001/toolproof and toolproof-25z.pages.dev.
+   dashboards. Links: github.com/nwabu001/toolproof and toolproof-25z.pages.dev.
